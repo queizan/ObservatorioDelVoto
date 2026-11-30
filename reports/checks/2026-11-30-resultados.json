@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Europe/Madrid",
+  "reviewType": "post_election_homepage_release",
+  "repository": "queizan/ObservatorioDelVoto",
+  "branch": "main",
+  "authorizedGitHubAccount": "queizan",
+  "electionDate": "2026-11-29",
+  "electionSnapshot": "2026-11-30",
+  "chamber": "Congreso de los Diputados",
+  "status": "escrutinio provisional (RTVE 100 % de mesas escrutadas; no equivale a escrutinio general definitivo)",
+  "sourceEvidence": [
+    "https://resultados-elecciones.rtve.es/generales/2026/congreso/",
+    "https://www.europapress.es/elecciones/generales/2026/29n/resultados/congreso/",
+    "https://resultados.29neleccionesgenerales.es/"
+  ],
+  "sourceAccessibility": "El portal oficial de Interior no fue accesible por navegación automatizada (403); RTVE identifica al Ministerio del Interior como fuente de resultados, y Europa Press contrasta el recuento nacional.",
+  "partiesReported": 48,
+  "partiesWithSeats": 13,
+  "seatTotal": 350,
+  "ballotsCast": 28593848,
+  "candidacyVotes": 27931307,
+  "blankVotes": 359232,
+  "nullVotes": 303309,
+  "votesValid": 28290539,
+  "participationPercent": 79.5,
+  "pollsInRepo": 66,
+  "comparison": "Conservar todas las encuestas preelectorales; contraste PP/PSOE/VOX y Frente Amplio solo cuando esa candidatura ha sido medida expresamente, sin extrapolar Sumar 2023.",
+  "aggregation": "Media descriptiva: todas las encuestas con igual peso, o última por instituto; no ponderación por fecha, muestra ni calidad.",
+  "filesChanged": [
+    "data/election-results.json",
+    "data/election-results.js",
+    "election-results.js",
+    "scripts/sync-results.py",
+    "scripts/test-results.js",
+    "index.html",
+    "styles.css",
+    ".github/workflows/validate.yml",
+    "README.md",
+    "reports/checks/2026-11-30-resultados.json"
+  ],
+  "notChanged": [
+    "data/polls.json",
+    "data/polls.js",
+    "data/programmes.json",
+    "data/programmes.js",
+    "data/governments.json",
+    "data/governments.js"
+  ],
+  "privacy": "Sin reintroducir cuestionarios, telemetría ni envío a Supabase; lectura estática pública sin identificadores añadidos.",
+  "verificationPlan": "Regenerar y validar las nuevas vistas y datos mediante GitHub Actions; comprobar los workflows CI y GitHub Pages después del push a main."
+}

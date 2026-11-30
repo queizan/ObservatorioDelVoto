@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbfbf9">
-  <meta name="description" content="Observatorio del voto · 29N: todas las encuestas electorales nacionales reunidas, media por encuestadora, comparador de sondeos y estimaciones de escaños. Datos y metodología transparentes.">
+  <meta name="description" content="Resultados provisionales de las elecciones generales españolas del 29N de 2026: votos, porcentajes y escaños de todas las candidaturas, comparados con las 66 encuestas nacionales recopiladas.">
   <meta property="og:title" content="Observatorio del voto · 29N">
-  <meta property="og:description" content="Un lugar para mirar las encuestas con perspectiva. Datos, fuentes y metodología de la campaña electoral española.">
+  <meta property="og:description" content="Resultados provisionales del 29N, votos, escaños y contraste con todas las encuestas nacionales de la campaña. Datos y fuentes.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://queizan.github.io/ObservatorioDelVoto/">
   <meta property="og:site_name" content="Observatorio del Voto">
@@ -18,13 +18,15 @@
   <meta property="og:image:alt" content="Urna transparente con una papeleta y barras de colores, símbolo del Observatorio del Voto.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Observatorio del Voto · 29N">
-  <meta name="twitter:description" content="Encuestas nacionales, comparación de propuestas de los programas electorales y documentación oficial de los partidos.">
+  <meta name="twitter:description" content="Resultados provisionales 29N y comparación con 66 encuestas electorales nacionales, con datos y fuentes.">
   <meta name="twitter:image" content="https://queizan.github.io/ObservatorioDelVoto/assets/observatorio-del-voto-og.jpg?v=20261015">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261121-gobiernos">
+  <link rel="stylesheet" href="styles.css?v=20261130-results">
   
   <script defer src="data/polls.js?v=20261125-66-polls"></script>
+  <script defer src="data/election-results.js?v=20261130-provisional"></script>
   <script defer src="app.js?v=20261120-timeline-events"></script>
+  <script defer src="election-results.js?v=20261130-29n"></script>
   <script defer src="data/programmes.js?v=20261121-comparador"></script>
   
   
@@ -52,7 +54,7 @@
           <span class="brand-label">OBSERVATORIO<br>DEL VOTO</span>
         </a>
         <nav class="topnav" aria-label="Secciones">
-          <a data-nav="panorama" href="#panorama" class="active">Panorama</a>
+          <a data-nav="panorama" href="#panorama" class="active">Resultados 29N</a>
           <a data-nav="comparador" href="#comparador">Comparador</a>
           
           <a data-nav="documentos" href="#documentos">Programas ↔</a>
@@ -70,11 +72,60 @@
         <div class="intro">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> ELECCIONES GENERALES · 29 NOVIEMBRE 2026</p>
-            <h1 id="page-title">Una mirada al <span class="serif-word">voto.</span></h1>
-            <p class="intro-text">Unimos los sondeos nacionales para entender qué están midiendo — y cuánto difieren entre sí.</p>
+            <h1 id="page-title">El voto, <span class="serif-word">contado.</span></h1>
+            <p class="intro-text">Resultados provisionales de las elecciones generales del 29 de noviembre de 2026 y contraste con todas las encuestas nacionales recopiladas.</p>
           </div>
-          <div class="update-card"><span>ÚLTIMO CORTE DE DATOS</span><strong id="dataCutDate">14 OCT <span>2026</span></strong><small>Publicaciones desde el 01.09.26</small></div>
+          <div class="update-card"><span>ÚLTIMA ENCUESTA INCORPORADA</span><strong id="dataCutDate">14 OCT <span>2026</span></strong><small>Publicaciones desde el 01.09.26</small></div>
         </div>
+
+        <!-- 29N: provisional actual results, positioned above every poll analysis -->
+        <section id="electionResults" class="election-results-section" aria-labelledby="electionResultsTitle">
+          <div class="election-results-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> 01 / RESULTADOS · CONGRESO · 29 NOV 2026</p>
+              <h2 id="electionResultsTitle">Los resultados <span class="serif-word">del 29N.</span></h2>
+              <p>Recuento provisional de las elecciones generales. Votos, porcentajes y diputados de las candidaturas, con fuente en el Ministerio del Interior a través de RTVE.</p>
+            </div>
+            <span class="result-live-badge">ESCRUTINIO PROVISIONAL · 30 NOV</span>
+          </div>
+          <div id="electionKpis" class="result-kpi-grid" aria-live="polite"></div>
+          <article class="panel result-seat-panel" aria-label="Distribución de los 350 diputados">
+            <div class="result-seat-top"><div><p class="panel-eyebrow">CONGRESO DE LOS DIPUTADOS</p><h3>Reparto de los 350 escaños</h3></div><span class="result-seat-threshold">Mayoría absoluta: <strong>176</strong></span></div>
+            <div id="electionSeats" class="result-seat-bar" role="img" aria-label="Escaños por candidatura"></div>
+            <div id="electionSeatLegend" class="result-seat-legend"></div>
+            <p class="result-footnote">Cada tramo representa los diputados obtenidos por una candidatura, sin agrupaciones ni pactos supuestos. El reparto puede variar después del voto exterior y del escrutinio general.</p>
+          </article>
+          <article class="panel result-party-panel">
+            <div class="result-party-toolbar"><div><p class="panel-eyebrow">RECUENTO ESTATAL</p><h3>Votos, porcentaje y escaños por partido</h3><span id="electionPartyCount" class="result-table-count"></span></div>
+              <button type="button" class="result-party-toggle" id="electionAllParties" aria-expanded="false">Mostrar las 48 candidaturas</button></div>
+            <div class="result-table-scroll"><table class="result-party-table"><thead><tr><th scope="col">Candidatura</th><th scope="col">Votos</th><th scope="col">Voto %</th><th scope="col">Escaños</th><th scope="col">Δ 2023</th></tr></thead><tbody id="electionParties"></tbody></table></div>
+            <p class="result-footnote">Porcentajes calculados sobre votos válidos (incluido el voto en blanco). Las siglas, alianzas y candidatos de 2023 y 2026 pueden ser distintos; en esos casos la variación de escaños aparece como «—». UPN-PP, Compromís y Frente Amplio se muestran por separado.</p>
+          </article>
+          <div class="result-source-bar"><span><strong>Estado:</strong> provisional, aun con el 100 % del escrutinio de mesas reflejado por RTVE.</span><div id="electionResultsSources" class="result-source-links"></div></div>
+        </section>
+
+        <section id="pollsVsElections" class="polls-vs-section" aria-labelledby="pollVsTitle">
+          <div class="election-results-heading">
+            <div><p class="eyebrow text-muted">02 / TODAS LAS ENCUESTAS FRENTE A LAS URNAS</p>
+              <h2 id="pollVsTitle">De la encuesta <span class="serif-word">al resultado.</span></h2>
+              <p>Comparamos las encuestas nacionales que fuimos recopilando durante la campaña con los resultados reales provisionales del Congreso. Conservamos las fechas y fuentes de cada sondeo.</p>
+            </div>
+          </div>
+          <div class="poll-vs-filters panel">
+            <label>MÉTODO DE LA MEDIA<select id="pollVsMode" aria-label="Método de cálculo del promedio"><option value="latest">Última encuesta por instituto</option><option value="all">Todas las encuestas con el mismo peso</option></select></label>
+            <label>COHORTE DE SONDEOS<select id="pollVsCohort" aria-label="Filtrar las encuestas por candidatura de izquierda"><option value="all">Todos los sondeos</option><option value="fa">Miden Frente Amplio</option><option value="sumar">Miden Sumar (históricos)</option></select></label>
+            <label>BUSCAR ENCUESTADORA<input type="search" id="pollVsSearch" placeholder="Instituto, medio o fecha…" autocomplete="off"></label>
+          </div>
+          <p class="poll-vs-summary-intro">En cada tarjeta: media publicada por los institutos seleccionados y porcentaje obtenido en las urnas. La diferencia se expresa como <strong>encuesta − resultado</strong>, en puntos porcentuales.</p>
+          <div id="pollVsSummary" class="poll-vs-summary-grid" aria-live="polite"></div>
+          <div class="poll-vs-table-heading"><div><h3>Histórico completo: encuesta por encuesta</h3><p>Sin eliminar mediciones repetidas ni resultados que se alejen de las urnas. Puedes filtrar las filas; todas conservan su fuente.</p></div><span id="pollVsCount" class="poll-vs-count" aria-live="polite"></span></div>
+          <div class="panel poll-vs-table-panel"><div class="poll-vs-table-scroll">
+            <table class="poll-vs-table"><thead><tr><th scope="col">Encuesta · publicación</th><th scope="col">Muestra</th><th scope="col">PP<br><small>sondeo / diferencia</small></th><th scope="col">PSOE<br><small>sondeo / diferencia</small></th><th scope="col">Vox<br><small>sondeo / diferencia</small></th><th scope="col">Frente Amplio<br><small>sondeo / diferencia</small></th><th scope="col">Fuente</th></tr></thead>
+              <tbody id="pollVsRows"></tbody></table>
+          </div></div>
+          <p class="result-footnote"><strong>Cómo leer el contraste:</strong> diferencias positivas indican que el sondeo estimó más voto que el registrado; negativas, menos. N/C = no comparable o no medido. Las encuestas que medían Sumar antes de la constitución de Frente Amplio no se comparan como si fueran la misma candidatura. La media es descriptiva, sin ponderación por fecha, muestra ni calidad metodológica; no es una medida de precisión causal de cada instituto.</p>
+        </section>
+
+        <div class="historical-polls-divider"><p class="eyebrow text-muted">03 / ARCHIVO DE CAMPAÑA</p><h2>Así veíamos las encuestas <span class="serif-word">antes de votar.</span></h2><p>Se conserva el análisis original de sondeos, con sus promedios, evolución temporal, simulaciones y archivo. Son estimaciones publicadas antes del 29N, independientes del recuento real mostrado arriba.</p></div>
 
         <div class="summary-controls">
           <div class="segment" role="group" aria-label="Método de agregación de encuestas">

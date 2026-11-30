@@ -41,3 +41,16 @@ La pestaña `#gobiernos` recupera el proyecto histórico de comparación de ejec
 - Paneles interactivos: dos gobiernos, indicadores de entrada→salida y variación exacta, popups de objetivo, actuación, resultado y justificación de la nota; medidas sustentadas por BOE, crisis, justicia/corrupción, comparativa agregada PP/PSOE y metodología.
 - Las notas numéricas y la cuantificación de promesas quedan `N/D` hasta verificar una rúbrica homogénea completa. Nunca presentar investigación como condena ni un importe investigado como perjuicio probado. Distinguir condena penal de responsabilidad civil.
 - Futuros indicadores (sanidad, educación, defensa, I+D, vivienda, desigualdad, salarios reales, migración y natalidad) quedan marcados `N/D` hasta incorporar series comparables. No inferir que no existan datos ni casos por su ausencia en la selección inicial.
+
+## Resultados del 29N y contraste con las encuestas
+
+La portada `#panorama` abre con el **escrutinio provisional del Congreso del 29 de noviembre de 2026**, seguido por una comparación detallada con las **66 encuestas nacionales** preservadas en `data/polls.json`. El resto de gráficos y archivo de campaña se mantiene más abajo.
+
+- Fuente de datos electorales: `data/election-results.json`, 48 candidaturas, diputados, votos, % (sobre votos válidos incluyendo blancos), participación y fuente del recuento. El valor inicial es una **instantánea provisional a 30/11/2026** procedente de RTVE, que cita al Ministerio del Interior. No etiquetar como definitiva ni confundir el 100 % de mesas escrutadas con el cierre del voto CERA/escrutinio general.
+- Regeneración: `python3 scripts/sync-results.py` produce `data/election-results.js`; pruebas `node scripts/test-results.js`.
+- El frontend `election-results.js` presenta resultados de todas las candidaturas (por defecto muestra las 13 con representación; botón para mostrar las 48), barras de escaños, fichas de participación, desglose de voto y fuentes.
+- Contraste: las 66 encuestas se pueden listar, buscar y filtrar. La media configurable es una encuesta por instituto o todas con igual peso, sin ponderación adicional. Las diferencias se expresan como **sondeo − voto real** en puntos porcentuales, y las proyecciones de escaños se presentan como descriptivas. No se comparan los datos históricos de Sumar como si fueran mediciones de Frente Amplio. Tampoco se fusiona PP con UPN-PP ni Frente Amplio con Compromís.
+- Se preservan las fuentes originales de cada encuesta, el archivo de programas y la sección de gobiernos.
+- Para cambiar los resultados provisionales tras recibir datos más recientes, contrastar las fuentes oficiales y actualizar `data/election-results.json`, ejecutando el generador y las pruebas antes de publicar. Mantener el estado y la fecha de la nueva instantánea.
+
+Validación: `python3 scripts/sync-data.py && python3 scripts/sync-programmes.py && python3 scripts/sync-governments.py && python3 scripts/sync-results.py && node scripts/test-results.js`.
