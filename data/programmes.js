@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from data/programmes.json; run python3 scripts/sync-programmes.py */
 window.PROGRAMMES_DATA = {
   "schemaVersion": 1,
-  "reviewed": "2026-11-21",
+  "reviewed": "2026-12-07",
   "notes": "Solo se muestran compromisos resumidos con fuente vinculada. Las casillas sin posición verificada son null y no presuponen ausencia real en el programa. No hay puntuaciones, test de afinidad ni recogida de respuestas.",
   "parties": [
     {
@@ -205,12 +205,20 @@ window.PROGRAMMES_DATA = {
       "key": "JUNTS",
       "label": "Junts per Catalunya",
       "territory": "Cataluña",
-      "url": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-      "type": "Programa generales 2023",
-      "year": 2023,
-      "history": [],
+      "url": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+      "type": "Programa electoral generales 29N 2026 — Catalunya al centre",
+      "year": 2026,
+      "history": [
+        {
+          "title": "Programa generales 2023",
+          "url": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
+          "type": "Programa generales 2023",
+          "year": 2023,
+          "status": "histórico"
+        }
+      ],
       "supplementaryDocuments": [],
-      "sourceNote": "Programa 2023; no se ha verificado versión completa 2026."
+      "sourceNote": "PDF oficial de 90 páginas; titularidad verificada en https://www.tualcentre.cat/avis-legal/"
     },
     {
       "key": "BILDU",
@@ -927,75 +935,89 @@ window.PROGRAMMES_DATA = {
     },
     "JUNTS": {
       "vivienda": {
-        "summary": "En su programa de 2023 propuso transferir recursos estatales de vivienda a Cataluña para alquiler asequible y ceder inmuebles vacíos de Sareb.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
+        "summary": "Propone transferir a Cataluña inmuebles y suelo estatal para alquiler asequible y ampliar las garantías para jóvenes.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
       },
       "impuestos": {
-        "summary": "En su programa de 2023 reclamó un sistema fiscal y de financiación que permitiera a Cataluña retener y gestionar más recursos.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
+        "summary": "Reclama un concierto económico catalán y la gestión tributaria propia; propone reducir el IVA de electricidad y gas.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
       },
       "empleo": {
-        "summary": "En el programa de 2023 defendió medidas de apoyo a pymes, autónomos y tejido productivo catalán.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
+        "summary": "Propone ajustar las cuotas de autónomos a sus ingresos reales y facilitar el acceso de las pymes al crédito.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
       },
-      "sanidad": null,
-      "educacion": null,
+      "sanidad": {
+        "summary": "Defiende proteger las competencias sanitarias de Cataluña frente a cambios de ámbito estatal.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
+      },
+      "educacion": {
+        "summary": "Defiende preservar las competencias educativas catalanas y proteger su modelo de enseñanza.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
+      },
       "pensiones": {
-        "summary": "El programa de 2023 dedicó un bloque a las pensiones y a los cuidados de las personas mayores.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
+        "summary": "Propone actualizar las pensiones según el IPC catalán y eliminar penalizaciones por jubilación anticipada con 40 años cotizados.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
       },
-      "inmigracion": null,
+      "inmigracion": {
+        "summary": "Reclama competencias catalanas sobre inmigración, fronteras y autorizaciones de residencia y trabajo.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
+      },
       "seguridad": null,
-      "exterior": {
-        "summary": "Su programa de 2023 incluyó propuestas para ampliar la acción exterior de Cataluña y su participación europea.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
-      },
-      "clima": {
-        "summary": "En 2023 incluyó propuestas de protección ambiental y adaptación al cambio climático.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
-      },
+      "exterior": null,
+      "clima": null,
       "instituciones": null,
       "territorio": {
-        "summary": "Su programa de 2023 defendió la autodeterminación de Cataluña y ampliar el autogobierno y las competencias propias.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
+        "summary": "Defiende la independencia de Cataluña y, mientras tanto, ampliar sus competencias y autogobierno.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
       },
       "infraestructuras": {
-        "summary": "El programa de 2023 reclamó inversiones estatales comprometidas en ferrocarriles, puertos, aeropuertos y red viaria catalana.",
-        "sourceTitle": "Programa generales 2023",
-        "sourceUrl": "https://img.beteve.cat/wp-content/uploads/2023/07/programa-junts-per-catalunya-eleccions-generals-2023.pdf",
-        "year": 2023,
-        "sourceKind": "Programa electoral histórico 2023",
-        "reviewed": "2026-11-21"
+        "summary": "Reclama el traspaso efectivo del control de las infraestructuras ferroviarias y aeroportuarias a Cataluña.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
       },
-      "igualdad": null,
+      "igualdad": {
+        "summary": "Propone reforzar la igualdad salarial mediante auditorías retributivas y vigilancia de la discriminación.",
+        "sourceTitle": "Programa electoral generales 29N 2026 — Catalunya al centre",
+        "sourceUrl": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+        "year": 2026,
+        "sourceKind": "Programa electoral oficial",
+        "reviewed": "2026-12-07"
+      },
       "animales": null
     },
     "BILDU": {
