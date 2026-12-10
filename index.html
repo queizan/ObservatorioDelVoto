@@ -21,18 +21,18 @@
   <meta name="twitter:description" content="Resultados provisionales 29N y comparación con 66 encuestas electorales nacionales, con datos y fuentes.">
   <meta name="twitter:image" content="https://queizan.github.io/ObservatorioDelVoto/assets/observatorio-del-voto-og.jpg?v=20261015">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261130-results">
+  <link rel="stylesheet" href="styles.css?v=20261210-government">
   
   <script defer src="data/polls.js?v=20261125-66-polls"></script>
   <script defer src="data/election-results.js?v=20261130-provisional"></script>
-  <script defer src="app.js?v=20261120-timeline-events"></script>
+  <script defer src="app.js?v=20261210-government"></script>
   <script defer src="election-results.js?v=20261130-29n"></script>
   <script defer src="data/programmes.js?v=20261207-junts"></script>
   
   
   <script defer src="program-documents.js?v=20261121-todos-11"></script>
-  <script defer src="data/governments.js?v=20261121-gobiernos"></script>
-  <script defer src="governments.js?v=20261121-gobiernos"></script>
+  <script defer src="data/governments.js?v=20261210-government"></script>
+  <script defer src="governments.js?v=20261210-government"></script>
   <title>Observatorio del voto · 29N</title>
 <style>
 .timeline-date-controls{margin:14px 0 12px;display:grid;gap:10px}
@@ -61,6 +61,7 @@
           <a data-nav="archivo" href="#archivo">Encuestas <span id="navCount" class="nav-count">35</span></a>
           <a data-nav="metodologia" href="#metodologia">Metodología</a>
           <a data-nav="gobiernos" href="#gobiernos">Gobiernos a examen</a>
+          <a data-nav="gobierno-actual" href="#gobierno-actual">Gobierno actual</a>
         </nav>
         <div class="nav-right"><span class="status-dot"></span><span>ESPAÑA · GENERALES 2026</span></div>
         <button id="menuButton" class="menu-button" aria-expanded="false" aria-label="Abrir navegación">☰</button>
@@ -307,11 +308,12 @@
 
       <section id="gobiernos" class="page" aria-labelledby="govTitle" hidden>
         <div class="inner-heading">
-          <p class="eyebrow"><span class="eyebrow-line"></span> ARCHIVO HISTÓRICO · ESPAÑA 2000–2025</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ARCHIVO HISTÓRICO · ESPAÑA 2000–2026</p>
           <h1 id="govTitle">Gobiernos <span class="serif-word">a examen.</span></h1>
-          <p>Una comparación documentada de las etapas de Aznar, Zapatero, Rajoy y Sánchez desde el año 2000. Examina cómo evolucionaron los indicadores, qué normas se aprobaron y qué circunstancias marcaron cada mandato.</p>
+          <p>Una comparación documentada de las etapas de Aznar, Zapatero, Rajoy y Sánchez desde el año 2000 hasta el último mandato de Pedro Sánchez. Los indicadores anuales disponibles llegan a 2025. Examina cómo evolucionaron los indicadores, qué normas se aprobaron y qué circunstancias marcaron cada mandato.</p>
         </div>
         <div class="gov-warning"><strong>8 periodos · 4 presidentes · 26 años de datos.</strong><p>Los valores muestran la situación de España durante cada mandato, sin atribuir automáticamente al Gobierno todos los cambios. Las notas y el cumplimiento de promesas quedan N/D cuando falta una evaluación comparable y verificable.</p></div>
+        <div id="govHistory" class="gov-history" aria-label="Todos los gobiernos desde 2000"></div>
         <div class="gov-selectors panel">
           <label>GOBIERNO A <select id="govPeriodA" aria-label="Primer gobierno"></select></label>
           <button type="button" id="govSwap" class="gov-swap" aria-label="Intercambiar gobiernos">⇄</button>
@@ -336,6 +338,15 @@
         <div id="govSources" class="panel gov-sources"></div>
       </section>
 
+      <section id="gobierno-actual" class="page" aria-labelledby="currentGovTitle" hidden>
+        <div class="inner-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> SEGUIMIENTO · ESPAÑA</p>
+          <h1 id="currentGovTitle">Gobierno <span class="serif-word">actual.</span></h1>
+          <p>Qué decisiones se toman y cómo pueden afectar a la vida de las personas. Diferenciamos lo aprobado de las propuestas, las negociaciones y los resultados medidos.</p>
+        </div>
+        <div id="currentGovContent" aria-live="polite"></div>
+      </section>
+
       <section id="metodologia" class="page" aria-labelledby="method-title" hidden>
         <div class="inner-heading"><p class="eyebrow"><span class="eyebrow-line"></span> SOBRE EL PROYECTO</p><h1 id="method-title">Los números, <span class="serif-word">a la vista.</span></h1><p>Este observatorio muestra la procedencia de sus cifras y cómo calcula sus gráficos. Sin fórmula oculta.</p></div>
         <div class="method-grid"><article class="panel method-card"><div class="method-no">01</div><h2>Qué medimos</h2><p>Estimaciones de intención de voto para el Congreso de los Diputados a escala nacional, publicadas desde el 1 de septiembre de 2026 hasta <span id="methodDataCut">la última fecha de corte</span>, incluido el CIS. No mezclamos aquí el barómetro autonómico del CEO: su universo es Cataluña.</p></article><article class="panel method-card"><div class="method-no">02</div><h2>Media principal</h2><p>Por defecto tomamos la última encuesta publicada de <strong>cada instituto demoscópico para la candidatura elegida</strong> dentro del periodo. Calculamos la media aritmética para cada partido utilizando solo encuestas de esa candidatura. Esto evita mezclar dos alianzas distintas, aunque al principio la muestra actual de Frente Amplio sea pequeña.</p><div class="formula">media = Σ(voto estimado) / nº institutos</div></article><article class="panel method-card"><div class="method-no">03</div><h2>Dos ajustes visibles</h2><p>El selector «Todas las encuestas» atribuye un peso idéntico a cada sondeo, aunque un instituto tenga varias olas. El selector del CIS permite ver el conjunto con o sin el organismo público. El selector de candidatura evita mezclar sondeos de Sumar histórico con los de Frente Amplio. Ningún ajuste cambia los datos originales.</p></article><article class="panel method-card"><div class="method-no">04</div><h2>Escaños sin inventar</h2><p>Los porcentajes de voto no se convierten automáticamente en diputados. En España el reparto se decide por circunscripciones. Solo promediamos las <strong>proyecciones de escaños publicadas</strong> por los institutos; las horquillas se convierten a su punto medio y se conservan sus rangos.</p><div class="formula">otros = 350 − Σ(escaños medios mostrados)</div></article><article class="panel method-card"><div class="method-no">05</div><h2>Fechas y fuentes</h2><p>La fecha que ordena el archivo es la de <strong>publicación</strong>. El trabajo de campo aparece en la ficha de cada encuesta. El archivo identifica el instituto y el medio que la divulgó. Algunos registros utilizan una recopilación pública cuando no fue posible localizar la URL directa de la noticia original.</p></article><article class="panel method-card"><div class="method-no">06</div><h2>Lo que no es</h2><p>No es una predicción, una recomendación electoral, ni una media ponderada por calidad demoscópica. No mide el error histórico de cada empresa. Una media de sondeos puede compartir los sesgos de las fuentes que la componen.</p></article></div>
@@ -350,3 +361,4 @@
 <dialog id="govDialog" class="gov-dialog" aria-labelledby="govDialogTitle"><header><span class="panel-eyebrow">FICHA DE VERIFICACIÓN</span><button type="button" id="govCloseDialog" aria-label="Cerrar ficha">✕</button></header><h2 id="govDialogTitle"></h2><div id="govDialogContent"></div></dialog>
 </body>
 </html>
+

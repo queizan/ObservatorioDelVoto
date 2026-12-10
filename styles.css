@@ -343,3 +343,34 @@
 @media(max-width:1110px){.result-kpi-grid,.poll-vs-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.poll-vs-filters{grid-template-columns:1fr 1fr}.poll-vs-filters label:last-child{grid-column:1/-1}.election-results-heading{flex-direction:column;gap:14px}.result-source-bar{flex-direction:column}.result-seat-panel{padding:22px}.result-party-toolbar{padding:20px}}
 @media(max-width:520px){.result-kpi-grid,.poll-vs-summary-grid,.poll-vs-filters{grid-template-columns:1fr}.poll-vs-filters label:last-child{grid-column:auto}.result-stat{padding:18px}.result-seat-top,.result-party-toolbar,.poll-vs-table-heading{flex-direction:column;align-items:flex-start}.result-party-table{min-width:550px}.result-party-toggle{width:100%}.result-seat-threshold{white-space:normal}.poll-vs-count{flex:none}.poll-vs-party{padding:19px 16px}}
+
+
+/* Government tracking: paired fact and plain-language impact. */
+.gov-history{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px}
+.gov-history button{text-align:left;padding:13px;border:1px solid var(--line);border-left:3px solid var(--leader-color);border-radius:8px;background:#fff;color:var(--ink);font-size:12px}
+.gov-history button:hover,.gov-history button[aria-pressed="true"]{background:#edf1e8}
+.gov-history small{display:block;color:#63736b;margin-top:5px;font-size:10px}
+.current-gov-header{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.current-gov-card{padding:24px;min-width:0}
+.current-gov-card h2{margin:8px 0;font-size:25px;letter-spacing:-.04em}
+.current-gov-card p,.current-gov-intro{font-size:14px;line-height:1.65;color:#52675b}
+.current-gov-tag{display:inline-block;padding:5px 9px;border-radius:5px;background:#f0f3ea;color:#425b43;font-size:11px;font-weight:750}
+.current-gov-card a,.current-gov-row a{font-size:12px;color:#315d4d;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.current-gov-links{display:flex;flex-wrap:wrap;gap:8px 16px}
+.current-gov-list{display:grid;gap:10px}
+.current-gov-labels,.current-gov-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.current-gov-labels span{padding:12px 20px;font-size:11px;font-weight:800;letter-spacing:.07em;color:#52675b;text-transform:uppercase}
+.current-gov-row>div{padding:22px;min-width:0}
+.current-gov-row>div+div{border-left:1px solid var(--line);background:#f7faf6;border-radius:0 9px 9px 0}
+.current-gov-row h3{margin:10px 0;font-size:18px;line-height:1.3}
+.current-gov-row p{font-size:13px;line-height:1.7;color:#40554c;margin:8px 0 12px}
+.current-gov-row small{color:#60746a;font-size:11px}
+.current-gov-row .impact-benefit{color:#31613e}.current-gov-row .impact-risk{color:#865626}
+.current-gov-row .impact-result{border-top:1px solid var(--line);padding-top:10px;font-size:12px}
+.current-gov-section{margin:35px 0}
+.current-gov-section h2{margin:0 0 8px;letter-spacing:-.04em}
+.current-gov-section>.current-gov-intro{margin:0 0 16px}
+.current-gov-mobile-label{display:none}
+@media(min-width:881px) and (max-width:1450px){.topnav{margin-left:0;gap:3px}.navrow{gap:20px}.topnav a{padding:11px 9px;white-space:nowrap}.nav-right{display:none}}
+@media(max-width:760px){.gov-history{grid-template-columns:repeat(2,minmax(0,1fr))}.current-gov-header,.current-gov-row{grid-template-columns:1fr}.current-gov-labels{display:none}.current-gov-mobile-label{display:block;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#60746a}.current-gov-row>div+div{border-left:0;border-top:1px solid var(--line);border-radius:0 0 9px 9px}}
+@media(min-width:881px) and (max-width:1020px){.navrow{height:70px}.menu-button{display:block;margin-left:auto}.topnav{position:absolute;display:none;top:69px;left:0;right:0;background:#fff;box-shadow:0 20px 35px #172b291a;padding:14px 22px;flex-wrap:wrap;height:auto;gap:8px;border-bottom:1px solid var(--line)}.topnav.menu-open{display:flex}}

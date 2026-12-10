@@ -27,10 +27,29 @@ function dialog(title,fields,url){el('govDialogTitle').textContent=title;el('gov
 function details(){el('governmentComparison').querySelectorAll('[data-gov-metric]').forEach(b=>b.addEventListener('click',()=>{const t=byId[b.dataset.term],m=D.indicatorDefs.find(x=>x.id===b.dataset.govMetric);dialog(m.title+' · '+t.period,[['Objetivo / problema',m.note],['Actuación realizada','Los datos anuales, por sí solos, no documentan una actuación o un efecto causal del Gobierno. Las medidas acreditadas figuran en «Acciones y promesas».'],['Resultado medido',`${t.from}: ${num(series(t.from)[m.id],m)}; ${t.to}: ${num(series(t.to)[m.id],m)}; cambio ${diff(delta(t,m),m)}.`],['Razón de la nota','N/D: falta una evaluación con criterios consistentes y evidencia del efecto de las decisiones.']],m.url);}));
 el('governmentComparison').querySelectorAll('[data-gov-action]').forEach(b=>b.addEventListener('click',()=>{const t=byId[b.dataset.term],x=t.events[Number(b.dataset.govAction)];dialog(x.title,[['Objetivo / problema',x.objective],['Actuación real',x.action],['Resultado verificable',x.result],['Razón de la nota','N/D: la publicación de una norma acredita su aprobación, pero no permite inferir su impacto neto ni el cumplimiento íntegro de un programa.']],x.url);}));
 }
+function history(){
+ const host=el('govHistory');if(!host)return;
+ host.innerHTML=D.terms.map(t=>`<button type="button" data-gov-history="${esc(t.id)}" style="--leader-color:${leaders[t.leader].color}" aria-pressed="${A.value===t.id||B.value===t.id}"><strong>${esc(t.period)}</strong><small>${esc(t.start.slice(0,4))}–${esc((t.end||t.cessation||String(t.to)).slice(0,4))} · ${esc(leaders[t.leader].party)}</small></button>`).join('');
+ host.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{A.value=b.dataset.govHistory;draw();}));
+}
+function currentGovernment(){
+ const c=D.currentGovernment,host=el('currentGovContent');if(!host||!c)return;
+ const date=x=>x.split('-').reverse().join('/');
+ const link=x=>href(x.sourceUrl,x.sourceTitle);
+ const labels='<div class="current-gov-labels" aria-hidden="true"><span>Qué ha ocurrido / qué han hecho</span><span>Qué significa para España</span></div>';
+ const row=(x,measure)=>`<article class="panel current-gov-row"><div><span class="current-gov-mobile-label">Qué han hecho</span><small>${esc(date(x.date))}${x.area?' · '+esc(x.area):''}</small><h3>${esc(x.title)}</h3><span class="current-gov-tag">${esc(x.status)}</span><p>${esc(x.action)}</p>${link(x)}</div><div><span class="current-gov-mobile-label">Qué significa para España</span>${measure?`<p><strong class="impact-benefit">Posible beneficio</strong><br>${esc(x.benefit)}</p><p><strong class="impact-risk">Coste, riesgo o límite</strong><br>${esc(x.risk)}</p><p class="impact-result"><strong>Resultado comprobado:</strong> ${esc(x.result)}</p>`:`<p>${esc(x.impact)}</p>`}</div></article>`;
+ const measureList=items=>items.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>row(x,true)).join('');
+ const caretaker=c.status==='caretaker';
+ const future=c.nextGovernment;
+ host.innerHTML=`<div class="current-gov-header"><article class="panel current-gov-card"><span class="current-gov-tag">${caretaker?'En funciones':'En ejercicio'}</span><h2>${esc(c.president)}</h2><p><strong>${esc(c.party)}</strong></p><p>${esc(c.summary)}</p><p><small>Revisión: ${esc(date(c.reviewed))}</small></p><div class="current-gov-links">${c.sources.map(x=>href(x.url,x.title)).join('')}</div></article>${future?`<article class="panel current-gov-card"><span class="current-gov-tag">${esc(future.status)}</span><h2>${esc(future.label)}</h2><p>${future.measures.length?'Medidas documentadas en el apartado correspondiente.':'Sin medidas de gobierno verificadas. Las propuestas de campaña y los acuerdos de negociación se mantienen separados.'}</p></article>`:''}</div>
+ <section class="current-gov-section"><h2>Formación del nuevo Gobierno</h2><p class="current-gov-intro">Hechos institucionales y próximos pasos. Un acuerdo político no equivale a una ley aplicada.</p>${labels}<div class="current-gov-list">${c.transition.map(x=>row(x,false)).join('')}</div></section>
+ <section class="current-gov-section"><h2>${caretaker?'Medidas del Gobierno en funciones':'Medidas del Gobierno actual'}</h2><p class="current-gov-intro">${caretaker?'Selección de decisiones verificadas desde el 30 de noviembre, atribuibles al Gobierno saliente.':'Decisiones verificadas del ejecutivo en ejercicio.'} Las explicaciones describen efectos posibles, no resultados garantizados.</p>${labels}<div class="current-gov-list">${measureList(c.measures)||'<p class="gov-muted">Todavía no hay medidas verificadas.</p>'}</div></section>
+ ${future?`<section class="current-gov-section"><h2>Medidas de ${esc(future.label)}</h2>${future.measures.length?labels+'<div class="current-gov-list">'+measureList(future.measures)+'</div>':'<div class="gov-warning"><strong>Pendiente de investidura y toma de posesión.</strong><p>No se atribuyen al futuro ejecutivo medidas de otro Gobierno ni promesas sin aprobar.</p></div>'}</section>`:''}`;
+}
 function draw(){const t1=byId[A.value],t2=byId[B.value];if(!t1||!t2)return;
 el('govViewTitle').textContent=tab==='indicadores'?'Indicadores: entrada → salida':tab==='medidas'?'Acciones, compromisos y resultados':'Crisis y situación judicial';
 el('governmentComparison').innerHTML=`<div class="gov-comparison-grid">${panel(t1)}${panel(t2)}</div>`;
-document.querySelectorAll('[data-gov-tab]').forEach(b=>{const on=b.dataset.govTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});details();
+document.querySelectorAll('[data-gov-tab]').forEach(b=>{const on=b.dataset.govTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});details();history();
 }
 function chart(){const m=D.indicatorDefs.find(x=>x.id===M.value),data=Object.entries(D.series).map(([y,o])=>({y,v:o[m.id]})).filter(x=>Number.isFinite(x.v));
 if(!data.length){el('govSeries').innerHTML='<p>N/D · serie todavía no contrastada.</p>';return;}
@@ -49,5 +68,6 @@ M.addEventListener('change',chart);
 el('govSwap').addEventListener('click',()=>{const tmp=A.value;A.value=B.value;B.value=tmp;draw();});
 el('govCloseDialog').addEventListener('click',()=>{if(typeof el('govDialog').close==='function')el('govDialog').close();});
 el('govDialog').addEventListener('click',ev=>{if(ev.target===el('govDialog')&&typeof ev.target.close==='function')ev.target.close();});
-sources();party();chart();draw();
+sources();party();chart();draw();currentGovernment();
 })();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();})();
+

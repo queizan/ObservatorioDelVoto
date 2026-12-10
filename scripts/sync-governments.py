@@ -21,6 +21,23 @@ for t in d['terms']:
 for x in d['judicial']:
     assert x['periodId'] in {t['id'] for t in d['terms']}
     assert x['source'].startswith('https://')
+c=d['currentGovernment']
+assert c['status'] in {'caretaker','active'}
+assert c['reviewed'] and c['president'] and c['party'] and c['summary']
+assert all(x['url'].startswith('https://') for x in c['sources'])
+for x in c['transition']:
+    assert all(x[k] for k in ('date','title','status','action','impact','sourceTitle','sourceUrl'))
+    assert x['sourceUrl'].startswith('https://')
+next_gov=c.get('nextGovernment')
+if c['status']=='caretaker' and next_gov:
+    assert not next_gov['measures'], 'Do not attribute government actions before inauguration'
+measures=c['measures']+(next_gov['measures'] if next_gov else [])
+assert len({x['id'] for x in measures})==len(measures)
+for x in measures:
+    assert all(x[k] for k in ('id','date','area','title','status','action','benefit','risk','result','sourceTitle','sourceUrl'))
+    assert c['since']<=x['date']<=c['reviewed']
+    assert x['sourceUrl'].startswith('https://')
 out='/* AUTO-GENERATED from data/governments.json; run python3 scripts/sync-governments.py */\nwindow.GOVERNMENTS_DATA = '+json.dumps(d,ensure_ascii=False,indent=2)+';\n'
 (BASE/'data/governments.js').write_text(out,encoding='utf-8')
 print('OK: '+str(len(d['terms']))+' terms; '+str(len(d['series']))+' years; '+str(len(d['judicial']))+' judicial records')
+

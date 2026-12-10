@@ -1,8 +1,8 @@
 /* AUTO-GENERATED from data/governments.json; run python3 scripts/sync-governments.py */
 window.GOVERNMENTS_DATA = {
   "schemaVersion": 1,
-  "updated": "2026-11-21",
-  "scope": "España · gobiernos desde 2000 · datos anuales hasta 2025",
+  "updated": "2026-12-10",
+  "scope": "España · gobiernos desde 2000 · datos anuales hasta 2025 y seguimiento institucional en 2026",
   "leaders": {
     "aznar": {
       "name": "José María Aznar",
@@ -254,7 +254,7 @@ window.GOVERNMENTS_DATA = {
       "end": null,
       "from": 2023,
       "to": 2025,
-      "context": "Legislatura en curso. Los indicadores terminan en 2025 para usar años completos comparables; los resultados de 2026 no están cerrados.",
+      "context": "XV legislatura concluida tras las elecciones del 29 de noviembre de 2026. Cese formal de Pedro Sánchez el 30 de noviembre; continúa en funciones hasta el relevo. Los indicadores terminan en 2025, último año completo disponible en esta serie.",
       "events": [
         {
           "type": "ley",
@@ -274,7 +274,8 @@ window.GOVERNMENTS_DATA = {
           "result": "Implantación progresiva de Tribunales de Instancia y Oficinas de Justicia; el efecto sobre tiempos de resolución necesita evaluación.",
           "url": "https://www.boe.es/eli/es/lo/2025/01/02/1/con"
         }
-      ]
+      ],
+      "cessation": "2026-11-30"
     }
   ],
   "series": {
@@ -568,6 +569,125 @@ window.GOVERNMENTS_DATA = {
       {
         "label": "BOE · legislación",
         "url": "https://www.boe.es/"
+      }
+    ]
+  },
+  "currentGovernment": {
+    "reviewed": "2026-12-10",
+    "status": "caretaker",
+    "president": "Pedro Sánchez",
+    "party": "PSOE · Gobierno saliente en funciones",
+    "since": "2026-11-30",
+    "summary": "Tras las elecciones del 29N, Pedro Sánchez y sus ministros siguen en funciones hasta la toma de posesión de un nuevo Gobierno. PP y Vox negocian una posible coalición; todavía no hay investidura ni medidas de un ejecutivo PP–Vox.",
+    "sources": [
+      {
+        "title": "BOE · Cese del presidente y continuidad en funciones",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25185"
+      },
+      {
+        "title": "La Moncloa · Agenda del Gobierno en funciones (9 de diciembre)",
+        "url": "https://www.lamoncloa.gob.es/gobierno/agenda/paginas/agenda.aspx?d=20261209"
+      }
+    ],
+    "transition": [
+      {
+        "date": "2026-11-30",
+        "title": "Cese formal del gobierno saliente",
+        "status": "Hecho oficial",
+        "action": "El presidente y los ministros cesan formalmente y continúan en funciones hasta el relevo.",
+        "impact": "España mantiene un ejecutivo para gestionar los asuntos públicos durante la transición; ganar las elecciones no supone tomar posesión inmediata.",
+        "sourceTitle": "BOE · Real Decreto 1084/2026",
+        "sourceUrl": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25185"
+      },
+      {
+        "date": "2026-12-10",
+        "title": "PP y Vox negocian una coalición",
+        "status": "Negociación · no es una medida",
+        "action": "Los equipos de ambos partidos han mantenido reuniones presenciales para negociar un acuerdo de Gobierno.",
+        "impact": "Pueden preparar compromisos comunes, pero no cambian todavía ninguna ley ni los servicios públicos. Su efecto dependerá de lo que se apruebe y aplique.",
+        "sourceTitle": "Cadena SER · información sobre el comunicado de ambos partidos",
+        "sourceUrl": "https://cadenaser.com/nacional/2026/12/10/los-equipos-de-pp-y-vox-mantienen-los-primeros-encuentros-presenciales-para-negociar-el-gobierno-las-dos-formaciones-hablan-de-entendimiento-total-cadena-ser/"
+      },
+      {
+        "date": "2026-12-23",
+        "title": "Constitución de las Cortes",
+        "status": "Fecha prevista · pendiente",
+        "action": "El decreto de convocatoria fija esta fecha para la constitución del Congreso y el Senado.",
+        "impact": "Es un paso previo para la investidura; no significa que ese día esté formado el nuevo Gobierno.",
+        "sourceTitle": "BOE · Real Decreto 806/2026",
+        "sourceUrl": "https://www.boe.es/eli/es/rd/2026/10/05/806"
+      }
+    ],
+    "nextGovernment": {
+      "label": "PP / Vox · posible coalición",
+      "status": "En negociación",
+      "measures": []
+    },
+    "measures": [
+      {
+        "id": "agrio-20261201",
+        "date": "2026-12-01",
+        "area": "Medio ambiente",
+        "title": "Protección del embalse del Agrio",
+        "status": "Acuerdo de emergencia",
+        "action": "El Consejo de Ministros toma razón de actuaciones urgentes tras el incendio de agosto, por un máximo de 598.860,01 €.",
+        "benefit": "Pueden reducir la llegada de cenizas y sedimentos al agua y proteger el entorno del embalse.",
+        "risk": "El coste máximo está autorizado; faltan datos sobre el gasto real y la eficacia de las obras.",
+        "result": "Pendiente de ejecución y evaluación.",
+        "sourceTitle": "La Moncloa · Consejo de Ministros del 1 de diciembre",
+        "sourceUrl": "https://www.lamoncloa.gob.es/consejodeministros/referencias/paginas/2026/20261201-referencia-rueda-de-prensa-ministros.aspx"
+      },
+      {
+        "id": "forestal-20261209",
+        "date": "2026-12-09",
+        "area": "Medio ambiente",
+        "title": "Restauración forestal en la Sierra Oeste de Madrid",
+        "status": "Acuerdo de emergencia",
+        "action": "El Consejo de Ministros toma razón de obras urgentes tras el incendio, por un máximo de 3.025.096,32 €.",
+        "benefit": "La recuperación del terreno puede reducir la erosión y facilitar que se regenere la vegetación.",
+        "risk": "Supone gasto público. El resultado depende de la ejecución y de la recuperación real del terreno.",
+        "result": "Impacto todavía no medido.",
+        "sourceTitle": "La Moncloa · Consejo de Ministros del 9 de diciembre",
+        "sourceUrl": "https://www.lamoncloa.gob.es/consejodeministros/referencias/paginas/2026/20261209-referencia-rueda-de-prensa-ministros.aspx"
+      },
+      {
+        "id": "dana-20261209",
+        "date": "2026-12-09",
+        "area": "Ayudas y financiación local",
+        "title": "Compensación fiscal a municipios afectados por la DANA de 2024",
+        "status": "Crédito autorizado",
+        "action": "Se autorizan 5 millones de euros del Fondo de Contingencia y un suplemento de crédito para compensar beneficios fiscales locales.",
+        "benefit": "Puede ayudar a los ayuntamientos a mantener servicios sin renunciar a los alivios fiscales concedidos a personas y empresas afectadas.",
+        "risk": "Implica usar recursos públicos; falta comprobar qué municipios reciben fondos y si la compensación cubre las pérdidas.",
+        "result": "Transferencias e impacto pendientes de verificación.",
+        "sourceTitle": "La Moncloa · Consejo de Ministros del 9 de diciembre",
+        "sourceUrl": "https://www.lamoncloa.gob.es/consejodeministros/referencias/paginas/2026/20261209-referencia-rueda-de-prensa-ministros.aspx"
+      },
+      {
+        "id": "misiones-20261209",
+        "date": "2026-12-09",
+        "area": "Defensa",
+        "title": "Continuidad de las misiones militares en el exterior",
+        "status": "Acuerdo aprobado",
+        "action": "Se prorroga hasta el 31 de diciembre de 2027 la participación de fuerzas y observadores españoles en misiones internacionales.",
+        "benefit": "Puede reforzar la cooperación con aliados y la seguridad internacional.",
+        "risk": "Mantiene costes de personal y operaciones y la exposición de militares a riesgos. El acuerdo por sí solo no cuantifica su impacto.",
+        "result": "No hay una evaluación de resultados de la prórroga.",
+        "sourceTitle": "La Moncloa · Consejo de Ministros del 9 de diciembre",
+        "sourceUrl": "https://www.lamoncloa.gob.es/consejodeministros/referencias/paginas/2026/20261209-referencia-rueda-de-prensa-ministros.aspx"
+      },
+      {
+        "id": "farmacia-20261209",
+        "date": "2026-12-09",
+        "area": "Sanidad",
+        "title": "Crédito adicional para farmacias de MUFACE",
+        "status": "Crédito autorizado",
+        "action": "Se autoriza un suplemento de 14.298.790,74 € para cubrir insuficiencias presupuestarias en oficinas de farmacia.",
+        "benefit": "Puede facilitar que se mantenga la cobertura de medicamentos para las personas mutualistas.",
+        "risk": "Aumenta la dotación necesaria; hace falta comprobar el gasto final y si se solventan las insuficiencias.",
+        "result": "Efecto en la prestación todavía no medido.",
+        "sourceTitle": "La Moncloa · Consejo de Ministros del 9 de diciembre",
+        "sourceUrl": "https://www.lamoncloa.gob.es/consejodeministros/referencias/paginas/2026/20261209-referencia-rueda-de-prensa-ministros.aspx"
       }
     ]
   }

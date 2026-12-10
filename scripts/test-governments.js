@@ -14,4 +14,14 @@ for(const id of ['gobiernos','governmentComparison','govPeriodA','govPeriodB','g
 assert(html.includes('data-nav="gobiernos"'));assert(html.includes('data/governments.js'));assert(html.includes('governments.js'));
 assert(!html.includes('Gobiernos a examen <small>(Próximamente)</small>'));
 assert(!/AFFINITY_BANK|submit_affinity_vote|supabase/.test(code));
+assert(html.includes('data-nav="gobierno-actual"'));
+for(const id of ['gobierno-actual','currentGovContent','govHistory'])assert(html.includes('id="'+id+'"'));
+assert(fs.readFileSync('app.js','utf8').includes("'gobierno-actual'"));
+assert.equal(d.terms.find(t=>t.id==='sanchez3').cessation,'2026-11-30');
+const c=d.currentGovernment;
+assert(['caretaker','active'].includes(c.status));
+if(c.status==='caretaker'&&c.nextGovernment)assert.equal(c.nextGovernment.measures.length,0);
+for(const m of c.measures){assert(m.benefit&&m.risk&&m.result);assert(m.sourceUrl.startsWith('https://'));}
+assert(code.includes('currentGovernment()')&&code.includes('history()'));
 console.log('OK: 8 administrations, 26 verified annual series, source links and no affinity quiz');
+
